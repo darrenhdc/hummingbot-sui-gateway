@@ -1,8 +1,8 @@
 cetus_gateway_for_hummingbot
 Copyright 2026 darrenhdc
 
-This product includes software developed at
-The Apache Software Foundation (https://www.apache.org/).
+This product includes software developed by CoinAlpha, Inc. and the
+Hummingbot Foundation (https://github.com/hummingbot/gateway).
 
 This fork is based on hummingbot/gateway v2.18.0 and preserves its
 Apache License, Version 2.0. See LICENSE for the full license text.
