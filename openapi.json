@@ -361,7 +361,8 @@
               "robinhoodchain-testnet",
               "robinhoodchain",
               "sepolia",
-              "unichain"
+              "unichain",
+              "testnet"
             ],
             "type": "string",
             "example": "mainnet-beta"
@@ -439,7 +440,8 @@
               "robinhoodchain-testnet",
               "robinhoodchain",
               "sepolia",
-              "unichain"
+              "unichain",
+              "testnet"
             ],
             "type": "string",
             "example": "mainnet-beta"
@@ -540,7 +542,8 @@
               "robinhoodchain-testnet",
               "robinhoodchain",
               "sepolia",
-              "unichain"
+              "unichain",
+              "testnet"
             ],
             "type": "string",
             "example": "mainnet-beta"
@@ -640,7 +643,8 @@
               "robinhoodchain-testnet",
               "robinhoodchain",
               "sepolia",
-              "unichain"
+              "unichain",
+              "testnet"
             ],
             "type": "string",
             "example": "mainnet-beta"
@@ -844,7 +848,8 @@
               "robinhoodchain-testnet",
               "robinhoodchain",
               "sepolia",
-              "unichain"
+              "unichain",
+              "testnet"
             ],
             "type": "string",
             "example": "mainnet-beta"
@@ -884,7 +889,8 @@
               "robinhoodchain-testnet",
               "robinhoodchain",
               "sepolia",
-              "unichain"
+              "unichain",
+              "testnet"
             ],
             "type": "string",
             "example": "mainnet-beta"
@@ -1823,7 +1829,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -1918,7 +1926,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -1997,7 +2007,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2075,7 +2087,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2124,7 +2138,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2177,7 +2193,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2225,7 +2243,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2274,7 +2294,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "type": "string",
             "example": "meteora"
@@ -2295,7 +2316,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2371,7 +2394,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "type": "string",
             "example": "meteora"
@@ -2392,7 +2416,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2454,7 +2480,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "type": "string",
             "example": "meteora"
@@ -2475,7 +2502,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2527,7 +2556,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "type": "string",
             "example": "meteora"
@@ -2548,7 +2578,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2582,7 +2614,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "type": "string",
             "example": "meteora"
@@ -2603,7 +2636,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2645,7 +2680,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "type": "string",
             "example": "meteora"
@@ -2666,7 +2702,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2740,7 +2778,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2824,7 +2864,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "default": "meteora",
             "type": "string",
@@ -2846,7 +2887,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2883,7 +2926,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "default": "meteora",
             "type": "string",
@@ -2905,7 +2949,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2935,7 +2981,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "default": "meteora",
             "type": "string",
@@ -2957,7 +3004,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -2985,7 +3034,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "default": "meteora",
             "type": "string",
@@ -3007,7 +3057,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3079,7 +3131,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3133,7 +3187,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3230,7 +3286,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3333,7 +3391,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3368,7 +3428,7 @@
             "type": "number"
           },
           "side": {
-            "description": "BUY means buying base token with quote token, SELL means selling base token for quote token",
+            "description": "BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount",
             "enum": [
               "BUY",
               "SELL"
@@ -3416,7 +3476,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3430,7 +3492,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "default": "meteora",
             "type": "string",
@@ -3453,7 +3516,7 @@
             "type": "number"
           },
           "side": {
-            "description": "BUY means buying base token with quote token, SELL means selling base token for quote token",
+            "description": "BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount",
             "enum": [
               "BUY",
               "SELL"
@@ -3501,7 +3564,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3540,7 +3605,7 @@
             "type": "number"
           },
           "side": {
-            "description": "BUY means buying base token with quote token, SELL means selling base token for quote token",
+            "description": "BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount",
             "enum": [
               "BUY",
               "SELL"
@@ -3588,7 +3653,9 @@
               "ethereum-sepolia",
               "ethereum-unichain",
               "solana-devnet",
-              "solana-mainnet-beta"
+              "solana-mainnet-beta",
+              "sui-mainnet",
+              "sui-testnet"
             ],
             "default": "solana-mainnet-beta",
             "type": "string",
@@ -3602,7 +3669,8 @@
               "orca",
               "pancakeswap-sol",
               "uniswap",
-              "pancakeswap"
+              "pancakeswap",
+              "cetus"
             ],
             "default": "meteora",
             "type": "string",
@@ -3629,7 +3697,7 @@
             "type": "number"
           },
           "side": {
-            "description": "BUY means buying base token with quote token, SELL means selling base token for quote token",
+            "description": "BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount",
             "enum": [
               "BUY",
               "SELL"
@@ -3829,7 +3897,8 @@
             "description": "Blockchain to remove wallet from",
             "enum": [
               "ethereum",
-              "solana"
+              "solana",
+              "sui"
             ],
             "type": "string",
             "example": "solana"
@@ -3852,7 +3921,8 @@
             "description": "Blockchain for hardware wallet",
             "enum": [
               "ethereum",
-              "solana"
+              "solana",
+              "sui"
             ],
             "default": "solana",
             "type": "string",
@@ -4390,7 +4460,7 @@
                         "description": "List of regular wallet addresses with private keys",
                         "type": "array",
                         "items": {
-                          "description": "Wallet address (Ethereum format: 0x... or Solana format: base58)",
+                          "description": "Wallet address (Ethereum/Sui format: 0x... or Solana format: base58)",
                           "type": "string"
                         }
                       },
@@ -4398,7 +4468,7 @@
                         "description": "List of hardware wallet addresses (Ledger)",
                         "type": "array",
                         "items": {
-                          "description": "Wallet address (Ethereum format: 0x... or Solana format: base58)",
+                          "description": "Wallet address (Ethereum/Sui format: 0x... or Solana format: base58)",
                           "type": "string"
                         }
                       }
@@ -4452,7 +4522,8 @@
                     "description": "Blockchain to add wallet to",
                     "enum": [
                       "ethereum",
-                      "solana"
+                      "solana",
+                      "sui"
                     ],
                     "type": "string",
                     "example": "solana"
@@ -4675,7 +4746,8 @@
                     "description": "Blockchain to set default wallet for",
                     "enum": [
                       "ethereum",
-                      "solana"
+                      "solana",
+                      "sui"
                     ],
                     "type": "string",
                     "example": "solana"
@@ -4785,7 +4857,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "type": "string"
             },
@@ -4873,7 +4947,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "type": "string"
             },
@@ -5043,7 +5119,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "type": "string"
             },
@@ -5143,7 +5221,9 @@
                       "ethereum-sepolia",
                       "ethereum-unichain",
                       "solana-devnet",
-                      "solana-mainnet-beta"
+                      "solana-mainnet-beta",
+                      "sui-mainnet",
+                      "sui-testnet"
                     ],
                     "type": "string",
                     "example": "solana-mainnet-beta"
@@ -5323,7 +5403,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "type": "string"
             },
@@ -5500,7 +5582,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "type": "string"
             },
@@ -5983,7 +6067,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "type": "string"
             },
@@ -6160,7 +6246,9 @@
                       "ethereum-sepolia",
                       "ethereum-unichain",
                       "solana-devnet",
-                      "solana-mainnet-beta"
+                      "solana-mainnet-beta",
+                      "sui-mainnet",
+                      "sui-testnet"
                     ],
                     "type": "string",
                     "example": "solana-mainnet-beta"
@@ -6486,7 +6574,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -6762,7 +6852,8 @@
                 "orca",
                 "pancakeswap-sol",
                 "uniswap",
-                "pancakeswap"
+                "pancakeswap",
+                "cetus"
               ],
               "default": "meteora",
               "type": "string"
@@ -6789,7 +6880,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -6873,7 +6966,8 @@
                 "orca",
                 "pancakeswap-sol",
                 "uniswap",
-                "pancakeswap"
+                "pancakeswap",
+                "cetus"
               ],
               "default": "meteora",
               "type": "string"
@@ -6900,7 +6994,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -6972,7 +7068,8 @@
                 "orca",
                 "pancakeswap-sol",
                 "uniswap",
-                "pancakeswap"
+                "pancakeswap",
+                "cetus"
               ],
               "default": "meteora",
               "type": "string"
@@ -6999,7 +7096,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -7073,7 +7172,8 @@
                 "orca",
                 "pancakeswap-sol",
                 "uniswap",
-                "pancakeswap"
+                "pancakeswap",
+                "cetus"
               ],
               "default": "meteora",
               "type": "string"
@@ -7100,7 +7200,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -7237,7 +7339,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -7421,7 +7525,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -7440,7 +7546,8 @@
                 "orca",
                 "pancakeswap-sol",
                 "uniswap",
-                "pancakeswap"
+                "pancakeswap",
+                "cetus"
               ],
               "default": "meteora",
               "type": "string"
@@ -7494,7 +7601,7 @@
             "in": "query",
             "name": "side",
             "required": true,
-            "description": "BUY means buying base token with quote token, SELL means selling base token for quote token"
+            "description": "BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount"
           },
           {
             "schema": {
@@ -7944,7 +8051,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -8040,7 +8149,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -8145,7 +8256,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -8244,7 +8357,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -8356,7 +8471,9 @@
                 "ethereum-sepolia",
                 "ethereum-unichain",
                 "solana-devnet",
-                "solana-mainnet-beta"
+                "solana-mainnet-beta",
+                "sui-mainnet",
+                "sui-testnet"
               ],
               "default": "solana-mainnet-beta",
               "type": "string"
@@ -8427,7 +8544,7 @@
             "in": "query",
             "name": "side",
             "required": true,
-            "description": "BUY means buying base token with quote token, SELL means selling base token for quote token"
+            "description": "BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount"
           },
           {
             "schema": {
@@ -8710,7 +8827,8 @@
                 "robinhoodchain-testnet",
                 "robinhoodchain",
                 "sepolia",
-                "unichain"
+                "unichain",
+                "testnet"
               ],
               "type": "string"
             },
@@ -8724,6 +8842,7 @@
             "schema": {
               "enum": [
                 "solana",
+                "sui",
                 "ethereum"
               ],
               "default": "solana",
@@ -8793,7 +8912,8 @@
                 "robinhoodchain-testnet",
                 "robinhoodchain",
                 "sepolia",
-                "unichain"
+                "unichain",
+                "testnet"
               ],
               "type": "string"
             },
@@ -8807,6 +8927,7 @@
             "schema": {
               "enum": [
                 "solana",
+                "sui",
                 "ethereum"
               ],
               "default": "solana",
@@ -8876,7 +8997,8 @@
                 "robinhoodchain-testnet",
                 "robinhoodchain",
                 "sepolia",
-                "unichain"
+                "unichain",
+                "testnet"
               ],
               "type": "string"
             },
@@ -8930,6 +9052,7 @@
             "schema": {
               "enum": [
                 "solana",
+                "sui",
                 "ethereum"
               ],
               "default": "solana",
@@ -8996,6 +9119,7 @@
             "schema": {
               "enum": [
                 "solana",
+                "sui",
                 "ethereum"
               ],
               "default": "solana",
@@ -9062,6 +9186,7 @@
             "schema": {
               "enum": [
                 "solana",
+                "sui",
                 "ethereum"
               ],
               "default": "solana",
@@ -9128,6 +9253,7 @@
             "schema": {
               "enum": [
                 "solana",
+                "sui",
                 "ethereum"
               ],
               "default": "solana",
@@ -9194,6 +9320,7 @@
             "schema": {
               "enum": [
                 "solana",
+                "sui",
                 "ethereum"
               ],
               "default": "solana",

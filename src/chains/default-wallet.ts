@@ -1,5 +1,6 @@
 import { getEthereumChainConfig } from './ethereum/ethereum.config';
 import { getSolanaChainConfig } from './solana/solana.config';
+import { getDefaultWallet as getSuiDefaultWallet } from './sui/sui.config';
 
 /**
  * The wallet configured as default for a chain, or undefined when none is set.
@@ -9,5 +10,7 @@ import { getSolanaChainConfig } from './solana/solana.config';
  * until Gateway restarts.
  */
 export function configuredDefaultWallet(chain: string): string | undefined {
-  return chain === 'solana' ? getSolanaChainConfig().defaultWallet : getEthereumChainConfig().defaultWallet;
+  if (chain === 'solana') return getSolanaChainConfig().defaultWallet;
+  if (chain === 'sui') return getSuiDefaultWallet();
+  return getEthereumChainConfig().defaultWallet;
 }

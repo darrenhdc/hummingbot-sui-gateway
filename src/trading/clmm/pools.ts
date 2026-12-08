@@ -6,6 +6,7 @@ import { getPoolInfo as orcaGetPoolInfo } from '../../connectors/orca/clmm-route
 import { getPoolInfo as pancakeswapGetPoolInfo } from '../../connectors/pancakeswap/clmm-routes/poolInfo';
 import { getPoolInfo as pancakeswapSolGetPoolInfo } from '../../connectors/pancakeswap-sol/clmm-routes/poolInfo';
 import { getPoolInfo as raydiumGetPoolInfo } from '../../connectors/raydium/clmm-routes/poolInfo';
+import { getPoolInfo as cetusGetPoolInfo } from '../../connectors/cetus/clmm-routes/poolInfo';
 import { getPoolInfo as uniswapGetPoolInfo } from '../../connectors/uniswap/clmm-routes/poolInfo';
 import { PoolInfo, PoolInfoSchema } from '../../schemas/clmm-schema';
 import { logger } from '../../services/logger';
@@ -70,6 +71,26 @@ async function getSolanaPoolInfo(
 }
 
 /**
+ * Get pool info from Sui connectors
+ */
+async function getSuiPoolInfo(
+  fastify: FastifyInstance,
+  connector: string,
+  network: string,
+  poolAddress: string,
+  binCount: number,
+): Promise<PoolInfo> {
+  logger.info(`[CLMM] Getting pool info from ${connector} on sui/${network}`);
+
+  switch (connector) {
+    case 'cetus':
+      return await cetusGetPoolInfo(fastify, network, poolAddress, binCount);
+    default:
+      throw fastify.httpErrors.badRequest(`Unsupported Sui CLMM connector: ${connector}`);
+  }
+}
+
+/**
  * Get pool info from Ethereum connectors
  */
 async function getEthereumPoolInfo(
@@ -111,6 +132,9 @@ export async function getUnifiedPoolInfo(
 
     case 'solana':
       return getSolanaPoolInfo(fastify, connector, network, poolAddress, binCount);
+
+    case 'sui':
+      return getSuiPoolInfo(fastify, connector, network, poolAddress, binCount);
 
     default:
       throw fastify.httpErrors.badRequest(`Unsupported chain: ${chain}`);

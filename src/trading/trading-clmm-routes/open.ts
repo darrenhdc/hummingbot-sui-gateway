@@ -6,6 +6,7 @@ import { openPosition as orcaOpenPosition } from '../../connectors/orca/clmm-rou
 import { openPosition as pancakeswapOpenPosition } from '../../connectors/pancakeswap/clmm-routes/openPosition';
 import { openPosition as pancakeswapSolOpenPosition } from '../../connectors/pancakeswap-sol/clmm-routes/openPosition';
 import { openPosition as raydiumOpenPosition } from '../../connectors/raydium/clmm-routes/openPosition';
+import { openPosition as cetusOpenPosition } from '../../connectors/cetus/clmm-routes/openPosition';
 import { openPosition as uniswapOpenPosition } from '../../connectors/uniswap/clmm-routes/openPosition';
 import { OpenPositionResponseType, OpenPositionResponse } from '../../schemas/clmm-schema';
 import { httpErrors } from '../../services/error-handler';
@@ -136,6 +137,18 @@ export const openPositionRoute: FastifyPluginAsync = async (fastify) => {
 
             case 'pancakeswap':
               return await pancakeswapOpenPosition(
+                network,
+                walletAddress,
+                lowerPrice,
+                upperPrice,
+                poolAddress,
+                baseTokenAmount,
+                quoteTokenAmount,
+                slippagePct,
+              );
+
+            case 'cetus':
+              return await cetusOpenPosition(
                 network,
                 walletAddress,
                 lowerPrice,

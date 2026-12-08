@@ -83,8 +83,10 @@ export class PoolService {
         return SupportedChain.ETHEREUM;
       case 'solana':
         return SupportedChain.SOLANA;
+      case 'sui':
+        return SupportedChain.SUI;
       default:
-        throw new Error(`Unsupported chain: ${chain}. Supported chains: ethereum, solana`);
+        throw new Error(`Unsupported chain: ${chain}. Supported chains: ethereum, solana, sui`);
     }
   }
 

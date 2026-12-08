@@ -6,6 +6,7 @@ import { getPositionInfo as orcaGetPositionInfo } from '../../connectors/orca/cl
 import { getPositionInfo as pancakeswapGetPositionInfo } from '../../connectors/pancakeswap/clmm-routes/positionInfo';
 import { getPositionInfo as pancakeswapSolGetPositionInfo } from '../../connectors/pancakeswap-sol/clmm-routes/positionInfo';
 import { getPositionInfo as raydiumGetPositionInfo } from '../../connectors/raydium/clmm-routes/positionInfo';
+import { getPositionInfo as cetusGetPositionInfo } from '../../connectors/cetus/clmm-routes/positionInfo';
 import { getPositionInfo as uniswapGetPositionInfo } from '../../connectors/uniswap/clmm-routes/positionInfo';
 import { PositionInfo, PositionInfoSchema } from '../../schemas/clmm-schema';
 import { logger } from '../../services/logger';
@@ -54,6 +55,25 @@ async function getSolanaPositionInfo(
 }
 
 /**
+ * Get position info from Sui connectors
+ */
+async function getSuiPositionInfo(
+  fastify: FastifyInstance,
+  connector: string,
+  network: string,
+  positionAddress: string,
+): Promise<PositionInfo> {
+  logger.info(`[CLMM] Getting position info from ${connector} on sui/${network}`);
+
+  switch (connector) {
+    case 'cetus':
+      return await cetusGetPositionInfo(fastify, network, positionAddress);
+    default:
+      throw fastify.httpErrors.badRequest(`Unsupported Sui CLMM connector: ${connector}`);
+  }
+}
+
+/**
  * Get position info from Ethereum connectors
  */
 async function getEthereumPositionInfo(
@@ -93,6 +113,9 @@ export async function getUnifiedPositionInfo(
 
     case 'solana':
       return getSolanaPositionInfo(fastify, connector, network, positionAddress);
+
+    case 'sui':
+      return getSuiPositionInfo(fastify, connector, network, positionAddress);
 
     default:
       throw fastify.httpErrors.badRequest(`Unsupported chain: ${chain}`);

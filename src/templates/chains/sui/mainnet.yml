@@ -1,0 +1,5 @@
+chainId: mainnet
+numericChainId: 1
+nodeURL: https://fullnode.mainnet.sui.io:443
+graphqlURL: https://graphql.mainnet.sui.io/graphql
+nativeCurrencySymbol: SUI

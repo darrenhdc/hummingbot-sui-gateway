@@ -2,6 +2,7 @@ import { Type, Static } from '@sinclair/typebox';
 import { FastifyPluginAsync } from 'fastify';
 
 import { ZeroXConfig } from '../../connectors/0x/0x.config';
+import { CetusConfig } from '../../connectors/cetus/cetus.config';
 import { DFlowConfig } from '../../connectors/dflow/dflow.config';
 import { JupiterConfig } from '../../connectors/jupiter/jupiter.config';
 import { MeteoraConfig } from '../../connectors/meteora/meteora.config';
@@ -31,6 +32,12 @@ type ConnectorsResponse = Static<typeof ConnectorsResponseSchema>;
 
 // Export the connectors configuration for reuse in other parts of the codebase
 export const connectorsConfig = [
+  {
+    name: 'cetus',
+    trading_types: ['clmm'],
+    chain: 'sui',
+    networks: ['mainnet', 'testnet'],
+  },
   {
     name: 'jupiter',
     trading_types: [...JupiterConfig.tradingTypes],

@@ -6,6 +6,7 @@ import { collectFees as orcaCollectFees } from '../../connectors/orca/clmm-route
 import { collectFees as pancakeswapCollectFees } from '../../connectors/pancakeswap/clmm-routes/collectFees';
 import { collectFees as pancakeswapSolCollectFees } from '../../connectors/pancakeswap-sol/clmm-routes/collectFees';
 import { collectFees as raydiumCollectFees } from '../../connectors/raydium/clmm-routes/collectFees';
+import { collectFees as cetusCollectFees } from '../../connectors/cetus/clmm-routes/collectFees';
 import { collectFees as uniswapCollectFees } from '../../connectors/uniswap/clmm-routes/collectFees';
 import { CollectFeesResponseType, CollectFeesResponse } from '../../schemas/clmm-schema';
 import { httpErrors } from '../../services/error-handler';
@@ -68,6 +69,9 @@ export const collectFeesRoute: FastifyPluginAsync = async (fastify) => {
 
             case 'pancakeswap':
               return await pancakeswapCollectFees(network, walletAddress, positionAddress);
+
+            case 'cetus':
+              return await cetusCollectFees(network, walletAddress, positionAddress);
 
             case 'raydium':
               return await raydiumCollectFees(network, walletAddress, positionAddress);

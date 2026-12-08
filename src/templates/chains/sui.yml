@@ -1,0 +1,6 @@
+# Sui chain configuration.
+#
+# NOTE: Sui has no wrap/unwrap operation, so those chain routes are intentionally absent.
+# RPC endpoints are configured per network below; keep real endpoints out of version control.
+defaultNetwork: mainnet
+defaultWallet: ''

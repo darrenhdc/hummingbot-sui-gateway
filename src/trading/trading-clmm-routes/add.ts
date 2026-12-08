@@ -6,6 +6,7 @@ import { addLiquidity as orcaAddLiquidity } from '../../connectors/orca/clmm-rou
 import { addLiquidity as pancakeswapAddLiquidity } from '../../connectors/pancakeswap/clmm-routes/addLiquidity';
 import { addLiquidity as pancakeswapSolAddLiquidity } from '../../connectors/pancakeswap-sol/clmm-routes/addLiquidity';
 import { addLiquidity as raydiumAddLiquidity } from '../../connectors/raydium/clmm-routes/addLiquidity';
+import { addLiquidity as cetusAddLiquidity } from '../../connectors/cetus/clmm-routes/addLiquidity';
 import { addLiquidity as uniswapAddLiquidity } from '../../connectors/uniswap/clmm-routes/addLiquidity';
 import { AddLiquidityResponseType, AddLiquidityResponse } from '../../schemas/clmm-schema';
 import { httpErrors } from '../../services/error-handler';
@@ -121,6 +122,16 @@ export const addLiquidityRoute: FastifyPluginAsync = async (fastify) => {
 
             case 'pancakeswap':
               return await pancakeswapAddLiquidity(
+                network,
+                walletAddress,
+                positionAddress,
+                baseAmount,
+                quoteAmount,
+                slippagePct,
+              );
+
+            case 'cetus':
+              return await cetusAddLiquidity(
                 network,
                 walletAddress,
                 positionAddress,

@@ -18,6 +18,8 @@
 import { executeQuote as zeroXExecuteQuote } from '../connectors/0x/router-routes/executeQuote';
 import { executeSwap as zeroXExecuteSwap } from '../connectors/0x/router-routes/executeSwap';
 import { quoteSwap as zeroXQuoteSwap } from '../connectors/0x/router-routes/quoteSwap';
+import { executeSwap as cetusClmmExecuteSwap } from '../connectors/cetus/clmm-routes/executeSwap';
+import { getSwapQuote as cetusClmmQuoteSwap } from '../connectors/cetus/clmm-routes/quoteSwap';
 import { executeQuote as dflowExecuteQuote } from '../connectors/dflow/router-routes/executeQuote';
 import { executeSwap as dflowExecuteSwap } from '../connectors/dflow/router-routes/executeSwap';
 import { quoteSwap as dflowQuoteSwap } from '../connectors/dflow/router-routes/quoteSwap';
@@ -93,6 +95,7 @@ export interface PoolQuoteArgs {
   network: string;
   poolAddress: string;
   baseToken: string;
+  quoteToken: string;
   side: 'BUY' | 'SELL';
   amount: number;
   slippagePct?: number;
@@ -118,14 +121,14 @@ export interface FetchPoolsArgs {
 }
 
 interface RouterOps {
-  chain: 'solana' | 'ethereum';
+  chain: 'solana' | 'ethereum' | 'sui';
   quoteSwap: (args: RouterQuoteArgs) => Promise<any>;
   executeSwap: (args: RouterExecuteArgs) => Promise<any>;
   executeQuote: (walletAddress: string, network: string, quoteId: string) => Promise<any>;
 }
 
 interface PoolOps {
-  chain: 'solana' | 'ethereum';
+  chain: 'solana' | 'ethereum' | 'sui';
   quoteSwap: (args: PoolQuoteArgs) => Promise<any>;
   executeSwap: (args: PoolExecuteArgs) => Promise<any>;
   /** Only connectors whose DEX exposes a pool-discovery API implement this. */
@@ -336,6 +339,13 @@ const CLMM_REGISTRY: Record<string, PoolOps> = {
         a.amount,
         a.slippagePct,
       ),
+  },
+  cetus: {
+    chain: 'sui',
+    quoteSwap: (a) =>
+      cetusClmmQuoteSwap(a.network, a.baseToken, a.quoteToken, a.amount, a.side, a.poolAddress, a.slippagePct),
+    executeSwap: (a) =>
+      cetusClmmExecuteSwap(a.network, a.walletAddress, a.poolAddress, a.baseToken, a.side, a.amount, a.slippagePct),
   },
 };
 

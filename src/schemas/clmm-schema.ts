@@ -577,7 +577,8 @@ export const QuoteSwapRequest = Type.Object(
     ),
     amount: Type.Number({ format: 'decimal' }),
     side: Type.String({
-      description: 'Trade direction',
+      description:
+        'BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount',
       enum: ['BUY', 'SELL'],
     }),
     slippagePct: Type.Optional(
@@ -630,6 +631,8 @@ export const ExecuteSwapRequest = Type.Object(
     ),
     amount: Type.Number({ format: 'decimal' }),
     side: Type.String({
+      description:
+        'BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount',
       enum: ['BUY', 'SELL'],
     }),
     slippagePct: Type.Optional(

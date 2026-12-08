@@ -57,6 +57,7 @@ export async function getSwapQuote(
     network,
     poolAddress,
     baseToken,
+    quoteToken,
     side,
     amount,
     slippagePct: options.slippagePct,

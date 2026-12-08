@@ -37,6 +37,7 @@ import {
   WrapRequestSchema,
   WrapRequestType,
   WrapResponseSchema,
+  TransactionStatusCode,
 } from '../schemas/chain-schema';
 import { httpErrors } from '../services/error-handler';
 
@@ -62,6 +63,12 @@ import { getSolanaTransactions } from './solana/routes/transactions';
 import { unwrapSolana } from './solana/routes/unwrap';
 import { wrapSolana } from './solana/routes/wrap';
 import { getSolanaChainConfig, getSolanaNetworkConfig, networks as solanaNetworks } from './solana/solana.config';
+import { Sui } from './sui/sui';
+import {
+  networks as suiNetworks,
+  getDefaultNetwork as getSuiDefaultNetwork,
+  getNetworkConfig as getSuiNetworkConfig,
+} from './sui/sui.config';
 
 interface ChainOps {
   networks: readonly string[];
@@ -101,6 +108,62 @@ const CHAINS: Record<string, ChainOps> = {
     unwrapRequiresAmount: false,
     transactions: (fastify, network, address, limit, before, includeOther) =>
       getSolanaTransactions(fastify, network, address, limit, before, includeOther),
+  },
+  sui: {
+    networks: suiNetworks,
+    defaultNetwork: () => getSuiDefaultNetwork(),
+    status: (_fastify, network) => Sui.getInstance(network).getStatus(),
+    estimateGas: async (_fastify, network) => Sui.getInstance(network).estimateGas(),
+    balances: async (_fastify, network, address, tokens) => Sui.getInstance(network).getBalances(address, tokens),
+    poll: async (_fastify, network, signature) => {
+      const sui = Sui.getInstance(network);
+      const transaction = await sui.getTransaction(signature);
+      const currentBlock = await sui.getCurrentBlockNumber();
+      if (!transaction) {
+        return {
+          currentBlock,
+          signature,
+          txBlock: null,
+          txStatus: TransactionStatusCode.NOT_FOUND,
+          fee: null,
+          error: null,
+          txData: null,
+        };
+      }
+      const gasUsed = transaction.effects?.gasUsed;
+      let fee: number | null = null;
+      if (gasUsed) {
+        const computation = BigInt(gasUsed.computationCost ?? 0);
+        const storage = BigInt(gasUsed.storageCost ?? 0);
+        const rebate = BigInt(gasUsed.storageRebate ?? 0);
+        fee = Number(computation + storage - rebate) / 1_000_000_000;
+      }
+      const checkpoint = transaction.checkpoint ?? transaction.effects?.checkpoint;
+      // gRPC uint64 fields are bigint, which Fastify/JSON cannot serialize directly.
+      const txData = JSON.parse(
+        JSON.stringify(transaction, (_key, value) => (typeof value === 'bigint' ? value.toString() : value)),
+      );
+      return {
+        currentBlock,
+        signature,
+        txBlock: checkpoint == null ? null : Number(checkpoint),
+        txStatus: sui.getTransactionStatusCode(transaction),
+        fee,
+        error: transaction.effects?.status?.error
+          ? `${transaction.effects.status.status ?? 'FAILED'}: ${transaction.effects.status.error}`
+          : null,
+        txData,
+      };
+    },
+    // Sui has no wrapped-native-asset pair: coin merging/splitting is a different operation,
+    // so these routes are deliberately unimplemented rather than silently wrong.
+    wrap: async (fastify) => {
+      throw fastify.httpErrors.notImplemented('Sui has no native wrap/unwrap operation');
+    },
+    unwrap: async (fastify) => {
+      throw fastify.httpErrors.notImplemented('Sui has no native wrap/unwrap operation');
+    },
+    unwrapRequiresAmount: true,
   },
   ethereum: {
     networks: ethereumNetworks,
@@ -152,7 +215,8 @@ function resolveChain(chain: string, network?: string): { ops: ChainOps; network
   // Surfaces a misconfigured-but-listed network as a clear error rather than a
   // downstream failure inside the chain client.
   if (chain === 'solana') getSolanaNetworkConfig(resolved);
-  else getEthereumNetworkConfig(resolved);
+  else if (chain === 'ethereum') getEthereumNetworkConfig(resolved);
+  else if (chain === 'sui') getSuiNetworkConfig(resolved);
 
   return { ops, network: resolved };
 }

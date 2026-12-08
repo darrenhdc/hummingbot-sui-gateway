@@ -11,7 +11,6 @@ import { Type, Static } from '@sinclair/typebox';
 import { FastifyPluginAsync } from 'fastify';
 
 import { ChainExecuteSwapResponseSchema, ChainQuoteSwapResponseSchema } from '../schemas/chain-schema';
-import { DecimalNumber } from '../schemas/decimal-field';
 import { logger } from '../services/logger';
 
 import {
@@ -54,7 +53,8 @@ const quoteSwapRequestSchema = (type: PoolType) =>
         default: 1,
       }),
       side: Type.String({
-        description: 'BUY means buying base token with quote token, SELL means selling base token for quote token',
+        description:
+          'BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount',
         enum: ['BUY', 'SELL'],
         default: 'SELL',
       }),
@@ -80,7 +80,8 @@ const executeSwapRequestSchema = (type: PoolType) =>
         default: 0.01,
       }),
       side: Type.String({
-        description: 'BUY means buying base token with quote token, SELL means selling base token for quote token',
+        description:
+          'BUY buys base with quote; SELL sells base for quote. For Cetus, BUY is exact-out and SELL is exact-in; amount is the base token amount',
         enum: ['BUY', 'SELL'],
         default: 'SELL',
       }),
@@ -143,6 +144,7 @@ export const makeQuoteSwapRoute = (type: PoolType): FastifyPluginAsync => {
             network,
             poolAddress: pool,
             baseToken,
+            quoteToken,
             side: side as 'BUY' | 'SELL',
             amount,
             slippagePct,
@@ -200,6 +202,7 @@ export const makeExecuteSwapRoute = (type: PoolType): FastifyPluginAsync => {
             walletAddress,
             poolAddress: pool,
             baseToken,
+            quoteToken,
             side: side as 'BUY' | 'SELL',
             amount,
             slippagePct,

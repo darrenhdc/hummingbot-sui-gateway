@@ -1,0 +1,5 @@
+chainId: testnet
+numericChainId: 2
+nodeURL: https://fullnode.testnet.sui.io:443
+graphqlURL: https://graphql.testnet.sui.io/graphql
+nativeCurrencySymbol: SUI

@@ -27,6 +27,11 @@ jest.mock('../../../src/connectors/jupiter/router-routes/quoteSwap', () => ({
   quoteSwap: (...args: any[]) => mockJupiterRouterQuoteSwap(...args),
 }));
 
+const mockCetusClmmQuoteSwap = jest.fn();
+jest.mock('../../../src/connectors/cetus/clmm-routes/quoteSwap', () => ({
+  getSwapQuote: (...args: any[]) => mockCetusClmmQuoteSwap(...args),
+}));
+
 jest.mock('../../../src/chains/solana/solana.config', () => ({
   ...jest.requireActual('../../../src/chains/solana/solana.config'),
   getSolanaNetworkConfig: () => ({ swapProvider: 'jupiter/router' }),
@@ -76,6 +81,7 @@ describe('Pool-scoped swap quote — poolAddress pin', () => {
     jest.clearAllMocks();
     mockMeteoraClmmQuoteSwap.mockResolvedValue(QUOTE);
     mockJupiterRouterQuoteSwap.mockResolvedValue(QUOTE);
+    mockCetusClmmQuoteSwap.mockResolvedValue(QUOTE);
   });
 
   it('uses the pinned pool without consulting the configured pool list', async () => {
@@ -95,6 +101,24 @@ describe('Pool-scoped swap quote — poolAddress pin', () => {
     expect(response.statusCode).toBe(200);
     expect(mockGetPool).not.toHaveBeenCalled();
     expect(mockMeteoraClmmQuoteSwap).toHaveBeenCalledWith('mainnet-beta', PINNED_POOL, 'SOL', 'SELL', 1, undefined);
+  });
+
+  it('forwards both Cetus pair tokens through the unified registry', async () => {
+    const response = await app.inject({
+      method: 'GET',
+      url: clmmQuote({
+        chainNetwork: 'sui-mainnet',
+        connector: 'cetus',
+        baseToken: 'SUI',
+        quoteToken: 'USDC',
+        amount: '1',
+        side: 'SELL',
+        poolAddress: PINNED_POOL,
+      }),
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(mockCetusClmmQuoteSwap).toHaveBeenCalledWith('mainnet', 'SUI', 'USDC', 1, 'SELL', PINNED_POOL, undefined);
   });
 
   it('falls back to the configured pool list when no pin is given', async () => {

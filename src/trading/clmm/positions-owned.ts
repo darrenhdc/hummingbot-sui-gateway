@@ -6,6 +6,7 @@ import { getPositionsOwned as orcaGetPositionsOwned } from '../../connectors/orc
 import { getPositionsOwned as pancakeswapGetPositionsOwned } from '../../connectors/pancakeswap/clmm-routes/positionsOwned';
 import { getPositionsOwned as pancakeswapSolGetPositionsOwned } from '../../connectors/pancakeswap-sol/clmm-routes/positionsOwned';
 import { getPositionsOwned as raydiumGetPositionsOwned } from '../../connectors/raydium/clmm-routes/positionsOwned';
+import { getPositionsOwned as cetusGetPositionsOwned } from '../../connectors/cetus/clmm-routes/positionsOwned';
 import { getPositionsOwned as uniswapGetPositionsOwned } from '../../connectors/uniswap/clmm-routes/positionsOwned';
 import { PositionInfo, PositionInfoSchema } from '../../schemas/clmm-schema';
 import { logger } from '../../services/logger';
@@ -59,6 +60,25 @@ async function getSolanaPositionsOwned(
 }
 
 /**
+ * Get positions owned from Sui connectors
+ */
+async function getSuiPositionsOwned(
+  fastify: FastifyInstance,
+  connector: string,
+  network: string,
+  walletAddress?: string,
+): Promise<PositionInfo[]> {
+  logger.info(`[CLMM] Getting positions owned from ${connector} on sui/${network}`);
+
+  switch (connector) {
+    case 'cetus':
+      return await cetusGetPositionsOwned(fastify, network, walletAddress);
+    default:
+      throw fastify.httpErrors.badRequest(`Unsupported Sui CLMM connector: ${connector}`);
+  }
+}
+
+/**
  * Get positions owned from Ethereum connectors
  */
 async function getEthereumPositionsOwned(
@@ -99,6 +119,9 @@ export async function getUnifiedPositionsOwned(
 
     case 'solana':
       return getSolanaPositionsOwned(fastify, connector, network, wallet);
+
+    case 'sui':
+      return getSuiPositionsOwned(fastify, connector, network, wallet);
 
     default:
       throw fastify.httpErrors.badRequest(`Unsupported chain: ${chain}`);

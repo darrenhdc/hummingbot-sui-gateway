@@ -13,6 +13,10 @@ configurations:
     configurationPath: chains/solana.yml
     schemaPath: solana-chain-schema.json
 
+  $namespace sui:
+    configurationPath: chains/sui.yml
+    schemaPath: sui-chain-schema.json
+
   # Ethereum networks
   $namespace ethereum-mainnet:
     configurationPath: chains/ethereum/mainnet.yml
@@ -120,3 +124,15 @@ configurations:
   $namespace apiKeys:
     configurationPath: apiKeys.yml
     schemaPath: apiKeys-schema.json
+
+  $namespace cetus:
+    configurationPath: connectors/cetus.yml
+    schemaPath: cetus-schema.json
+
+  $namespace sui-mainnet:
+    configurationPath: chains/sui/mainnet.yml
+    schemaPath: sui-network-schema.json
+
+  $namespace sui-testnet:
+    configurationPath: chains/sui/testnet.yml
+    schemaPath: sui-network-schema.json

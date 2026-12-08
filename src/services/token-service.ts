@@ -227,6 +227,12 @@ export class TokenService {
         }
         break;
 
+      case SupportedChain.SUI:
+        if (!/^0x[0-9a-fA-F]{64}$/.test(token.address)) {
+          throw new Error(`Invalid Sui address: ${token.address}`);
+        }
+        break;
+
       default:
         throw new Error(`Unsupported chain for validation: ${chain}`);
     }

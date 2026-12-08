@@ -6,6 +6,7 @@ import { removeLiquidity as orcaRemoveLiquidity } from '../../connectors/orca/cl
 import { removeLiquidity as pancakeswapRemoveLiquidity } from '../../connectors/pancakeswap/clmm-routes/removeLiquidity';
 import { removeLiquidity as pancakeswapSolRemoveLiquidity } from '../../connectors/pancakeswap-sol/clmm-routes/removeLiquidity';
 import { removeLiquidity as raydiumRemoveLiquidity } from '../../connectors/raydium/clmm-routes/removeLiquidity';
+import { removeLiquidity as cetusRemoveLiquidity } from '../../connectors/cetus/clmm-routes/removeLiquidity';
 import { removeLiquidity as uniswapRemoveLiquidity } from '../../connectors/uniswap/clmm-routes/removeLiquidity';
 import { RemoveLiquidityResponseType, RemoveLiquidityResponse } from '../../schemas/clmm-schema';
 import { httpErrors } from '../../services/error-handler';
@@ -102,6 +103,9 @@ export const removeLiquidityRoute: FastifyPluginAsync = async (fastify) => {
                 percentageToRemove,
                 slippagePct,
               );
+
+            case 'cetus':
+              return await cetusRemoveLiquidity(network, walletAddress, positionAddress, percentageToRemove);
 
             case 'raydium':
               return await raydiumRemoveLiquidity(network, walletAddress, positionAddress, percentageToRemove);

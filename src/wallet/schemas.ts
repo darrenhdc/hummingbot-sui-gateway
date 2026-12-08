@@ -2,14 +2,14 @@ import { Type, Static } from '@sinclair/typebox';
 
 // Define schemas
 export const WalletAddressSchema = Type.String({
-  description: 'Wallet address (Ethereum format: 0x... or Solana format: base58)',
+  description: 'Wallet address (Ethereum/Sui format: 0x... or Solana format: base58)',
 });
 
 export const AddWalletRequestSchema = Type.Object({
   chain: Type.String({
     description: 'Blockchain to add wallet to',
-    enum: ['ethereum', 'solana'],
-    examples: ['solana', 'ethereum'],
+    enum: ['ethereum', 'solana', 'sui'],
+    examples: ['solana', 'ethereum', 'sui'],
   }),
   privateKey: Type.String({
     description: 'Private key for the wallet',
@@ -36,7 +36,7 @@ export const GetWalletsQuerySchema = Type.Object({
 export const GetWalletResponseSchema = Type.Object({
   chain: Type.String({
     description: 'Blockchain name',
-    examples: ['solana', 'ethereum'],
+    examples: ['solana', 'ethereum', 'sui'],
   }),
   walletAddresses: Type.Array(WalletAddressSchema, {
     description: 'List of regular wallet addresses with private keys',
@@ -52,8 +52,8 @@ export const RemoveWalletRequestSchema = Type.Object(
   {
     chain: Type.String({
       description: 'Blockchain to remove wallet from',
-      enum: ['ethereum', 'solana'],
-      examples: ['solana', 'ethereum'],
+      enum: ['ethereum', 'solana', 'sui'],
+      examples: ['solana', 'ethereum', 'sui'],
     }),
     address: Type.String({
       description: 'Wallet address to remove',
@@ -84,9 +84,9 @@ export const AddHardwareWalletRequestSchema = Type.Object(
   {
     chain: Type.String({
       description: 'Blockchain for hardware wallet',
-      enum: ['ethereum', 'solana'],
+      enum: ['ethereum', 'solana', 'sui'],
       default: 'solana',
-      examples: ['solana', 'ethereum'],
+      examples: ['solana', 'ethereum', 'sui'],
     }),
     address: Type.String({
       description: 'Hardware wallet address to add (must exist on connected Ledger device)',
@@ -144,8 +144,8 @@ export const ListHardwareWalletsResponseSchema = Type.Object({
 export const SetDefaultWalletRequestSchema = Type.Object({
   chain: Type.String({
     description: 'Blockchain to set default wallet for',
-    enum: ['ethereum', 'solana'],
-    examples: ['solana', 'ethereum'],
+    enum: ['ethereum', 'solana', 'sui'],
+    examples: ['solana', 'ethereum', 'sui'],
   }),
   address: Type.String({
     description: 'Wallet address to set as default',

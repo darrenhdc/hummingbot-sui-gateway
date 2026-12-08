@@ -3,6 +3,7 @@ import fse from 'fs-extra';
 
 import { Ethereum } from '../chains/ethereum/ethereum';
 import { Solana } from '../chains/solana/solana';
+import { Sui } from '../chains/sui/sui';
 import { updateDefaultWallet } from '../config/utils';
 import { ConfigManagerCertPassphrase } from '../services/config-manager-cert-passphrase';
 import { ConfigManagerV2 } from '../services/config-manager-v2';
@@ -44,7 +45,7 @@ export function validateChainName(chain: string): boolean {
   } catch (error) {
     // Fallback to hardcoded list if there's an error
     logger.warn(`Failed to get supported chains: ${error.message}. Using fallback list.`);
-    return ['ethereum', 'solana'].includes(chain.toLowerCase());
+    return ['ethereum', 'solana', 'sui'].includes(chain.toLowerCase());
   }
 }
 
@@ -111,6 +112,11 @@ export async function addWallet(fastify: FastifyInstance, req: AddWalletRequest)
       address = connection.getKeypairFromPrivateKey(req.privateKey).publicKey.toBase58();
       // Further validate Solana address
       address = Solana.validateAddress(address);
+      encryptedPrivateKey = await connection.encrypt(req.privateKey, walletKey);
+    } else if (connection instanceof Sui) {
+      address = connection.getKeypairFromPrivateKey(req.privateKey).getPublicKey().toSuiAddress();
+      // Further validate Sui address
+      address = Sui.validateAddress(address);
       encryptedPrivateKey = await connection.encrypt(req.privateKey, walletKey);
     }
 
@@ -273,7 +279,7 @@ export async function getWallets(
     await mkdirIfDoesNotExist(walletPath);
 
     // Get only valid chain directories
-    const validChains = ['ethereum', 'solana'];
+    const validChains = ['ethereum', 'solana', 'sui'];
     const allDirs = await getDirectories(walletPath);
     const chains = allDirs.filter((dir) => validChains.includes(dir.toLowerCase()));
 
@@ -295,6 +301,9 @@ export async function getWallets(
             } else if (chain.toLowerCase() === 'solana') {
               // Basic Solana address length check
               return address.length >= 32 && address.length <= 44;
+            } else if (chain.toLowerCase() === 'sui') {
+              // Sui addresses are 0x + 64 hex characters.
+              return /^0x[a-fA-F0-9]{64}$/.test(address);
             }
             return false;
           } catch {

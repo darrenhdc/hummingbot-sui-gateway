@@ -6,6 +6,7 @@ import { quotePosition as orcaQuotePosition } from '../../connectors/orca/clmm-r
 import { quotePosition as pancakeswapQuotePosition } from '../../connectors/pancakeswap/clmm-routes/quotePosition';
 import { quotePosition as pancakeswapSolQuotePosition } from '../../connectors/pancakeswap-sol/clmm-routes/quotePosition';
 import { quotePosition as raydiumQuotePosition } from '../../connectors/raydium/clmm-routes/quotePosition';
+import { quotePosition as cetusQuotePosition } from '../../connectors/cetus/clmm-routes/quotePosition';
 import { quotePosition as uniswapQuotePosition } from '../../connectors/uniswap/clmm-routes/quotePosition';
 import { QuotePositionResponseType, QuotePositionResponse } from '../../schemas/clmm-schema';
 import { httpErrors } from '../../services/error-handler';
@@ -130,6 +131,37 @@ async function getSolanaQuotePosition(
 }
 
 /**
+ * Quote position from Sui connectors
+ */
+async function getSuiQuotePosition(
+  connector: string,
+  network: string,
+  lowerPrice: number,
+  upperPrice: number,
+  poolAddress: string,
+  baseTokenAmount?: number,
+  quoteTokenAmount?: number,
+  slippagePct?: number,
+): Promise<QuotePositionResponseType> {
+  logger.info(`[CLMM] Quoting position from ${connector} on sui/${network}`);
+
+  switch (connector) {
+    case 'cetus':
+      return await cetusQuotePosition(
+        network,
+        lowerPrice,
+        upperPrice,
+        poolAddress,
+        baseTokenAmount,
+        quoteTokenAmount,
+        slippagePct,
+      );
+    default:
+      throw httpErrors.badRequest(`Unsupported Sui CLMM connector: ${connector}`);
+  }
+}
+
+/**
  * Quote position from Ethereum connectors
  */
 async function getEthereumQuotePosition(
@@ -202,6 +234,18 @@ export async function getUnifiedQuotePosition(
 
     case 'solana':
       return getSolanaQuotePosition(
+        connector,
+        network,
+        lowerPrice,
+        upperPrice,
+        poolAddress,
+        baseTokenAmount,
+        quoteTokenAmount,
+        slippagePct,
+      );
+
+    case 'sui':
+      return getSuiQuotePosition(
         connector,
         network,
         lowerPrice,

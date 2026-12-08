@@ -6,6 +6,7 @@ import { closePosition as orcaClosePosition } from '../../connectors/orca/clmm-r
 import { closePosition as pancakeswapClosePosition } from '../../connectors/pancakeswap/clmm-routes/closePosition';
 import { closePosition as pancakeswapSolClosePosition } from '../../connectors/pancakeswap-sol/clmm-routes/closePosition';
 import { closePosition as raydiumClosePosition } from '../../connectors/raydium/clmm-routes/closePosition';
+import { closePosition as cetusClosePosition } from '../../connectors/cetus/clmm-routes/closePosition';
 import { closePosition as uniswapClosePosition } from '../../connectors/uniswap/clmm-routes/closePosition';
 import { ClosePositionResponseType, ClosePositionResponse } from '../../schemas/clmm-schema';
 import { httpErrors } from '../../services/error-handler';
@@ -75,6 +76,9 @@ export const closePositionRoute: FastifyPluginAsync = async (fastify) => {
 
             case 'pancakeswap':
               return await pancakeswapClosePosition(network, walletAddress, positionAddress, slippagePct);
+
+            case 'cetus':
+              return await cetusClosePosition(network, walletAddress, positionAddress);
 
             case 'raydium':
               return await raydiumClosePosition(network, walletAddress, positionAddress);

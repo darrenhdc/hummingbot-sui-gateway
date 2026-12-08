@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "slippagePct": { "type": "number", "description": "Default slippage percentage for swaps (e.g. 1 = 1%)" },
+    "maxSwapNotionalUsd": { "type": "number", "description": "Maximum notional per Cetus swap request" },
+    "maxPositionNotionalUsd": { "type": "number", "description": "Maximum notional per Cetus LP execution request" },
+    "minGasReserveSui": { "type": "number", "description": "Minimum SUI balance to reserve for gas" },
+    "networks": {
+      "type": "object",
+      "description": "Per-network whitelists. Object ids are network-scoped and must not be shared.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "allowedPools": { "type": "array", "items": { "type": "string" } },
+          "allowedTokenTypes": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["allowedPools", "allowedTokenTypes"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["slippagePct", "maxSwapNotionalUsd", "maxPositionNotionalUsd", "minGasReserveSui", "networks"],
+  "additionalProperties": false
+}
