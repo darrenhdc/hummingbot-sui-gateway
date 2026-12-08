@@ -16,7 +16,7 @@ import { ConfigManagerV2 } from '../../../src/services/config-manager-v2';
 const POOL = NETWORKS.mainnet.pools.usdcSui.objectId;
 const USDC = NETWORKS.mainnet.pools.usdcSui.coinTypeA;
 const SUI = NETWORKS.mainnet.pools.usdcSui.coinTypeB;
-const OWNER = '0x011e5206fddf671c7bbe98683c5ebc035592144f8405caf13503d7e6fcece473';
+const OWNER = '0x1111111111111111111111111111111111111111111111111111111111111111';
 const Q64 = 1n << 64n;
 
 const snapshot: PoolSnapshot = {

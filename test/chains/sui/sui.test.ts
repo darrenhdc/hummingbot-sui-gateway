@@ -4,7 +4,7 @@ import { Transaction } from '@mysten/sui/transactions';
 import { Sui } from '../../../src/chains/sui/sui';
 import { TransactionStatusCode } from '../../../src/schemas/chain-schema';
 
-const OWNER = '0x011e5206fddf671c7bbe98683c5ebc035592144f8405caf13503d7e6fcece473';
+const OWNER = '0x1111111111111111111111111111111111111111111111111111111111111111';
 const GAS_COIN = '0x0000000000000000000000000000000000000000000000000000000000000001';
 
 const graphqlWith = (data: any, errors?: any[]) => ({ query: jest.fn().mockResolvedValue({ data, errors }) });

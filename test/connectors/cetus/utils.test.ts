@@ -17,7 +17,7 @@ import {
 
 const POOL = NETWORKS.mainnet.pools.usdcSui.objectId;
 const USDC = NETWORKS.mainnet.pools.usdcSui.coinTypeA;
-const OWNER = '0x011e5206fddf671c7bbe98683c5ebc035592144f8405caf13503d7e6fcece473';
+const OWNER = '0x1111111111111111111111111111111111111111111111111111111111111111';
 
 const graphqlWith = (data: any, errors?: any[]) => ({ query: jest.fn().mockResolvedValue({ data, errors }) });
 

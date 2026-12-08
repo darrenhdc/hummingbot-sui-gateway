@@ -2,7 +2,7 @@ import { Cetus } from '../../../src/connectors/cetus/cetus';
 import { NETWORKS } from '../../../src/connectors/cetus/core/config';
 
 const POOL = NETWORKS.mainnet.pools.usdcSui.objectId;
-const OWNER = '0x011e5206fddf671c7bbe98683c5ebc035592144f8405caf13503d7e6fcece473';
+const OWNER = '0x1111111111111111111111111111111111111111111111111111111111111111';
 
 const graphqlWith = (data: any, errors?: any[]) => ({ query: jest.fn().mockResolvedValue({ data, errors }) });
 

@@ -9,6 +9,39 @@
 
 # Hummingbot Gateway
 
+## Unofficial Sui/Cetus Alpha
+
+> **Status: `v0.1.0-alpha`.** This is an unofficial, unaudited fork based on Hummingbot Gateway v2.18.0. It is not endorsed by Hummingbot or Cetus and is not production-ready. Use a dedicated wallet and only funds you can afford to lose.
+
+This fork adds:
+- Sui mainnet, testnet, and devnet chain support through GraphQL and gRPC.
+- A Cetus CLMM connector for pool and position reads, swap quotes and execution, liquidity position management, and fee/reward collection.
+- Unified `/trading/clmm/*` routing with explicit Cetus `SELL` exact-in and `BUY` exact-out semantics.
+
+### Alpha quickstart
+
+Node.js 22+ and pnpm 11 are required.
+
+```bash
+corepack enable
+corepack prepare pnpm@11 --activate
+corepack pnpm install --frozen-lockfile
+mkdir -p conf
+cp -R src/templates/* conf/
+corepack pnpm run typecheck
+corepack pnpm run build
+corepack pnpm start --passphrase=<PASSPHRASE> --dev
+```
+
+Use a long, random passphrase. Keep `--dev` on localhost only. Open `http://localhost:15888/docs` for the API schema. Read the [Cetus alpha guide](docs/cetus-alpha.md) before configuring a wallet or sending a request.
+
+### Verification and release boundaries
+
+- CI checks full `src`/`test` lint, TypeScript, build, generated OpenAPI consistency, and the Gateway regression test subset.
+- [Verified mainnet evidence](docs/verified-mainnet.md) separates historical on-chain writes from current read-only smoke tests. The latest BUY exact-out execution path has unit-test coverage but has not been broadcast on mainnet.
+- [Known limitations](docs/known-limitations.md) includes estimated execution amounts, incomplete slippage handling in some liquidity routes, floating-point estimates, gas/replay limitations, and the lack of Hummingbot client end-to-end validation.
+- No standalone `@sui-cetus/core` package or patch-based installer is published. This Gateway source tree is the only authoritative implementation.
+- See [SECURITY.md](SECURITY.md) for safe testing and vulnerability reporting.
 ## Introduction
 
 Hummingbot Gateway is a versatile API server that standardizes interactions with blockchain networks and decentralized exchanges (DEXs). It acts as a middleware layer, providing a unified interface for performing actions like checking balances, executing trades, and managing wallets across different protocols.
@@ -18,7 +51,7 @@ Gateway can be accessed through:
 - **Hummingbot Client**: For automated trading strategies, use the [Hummingbot repository](https://github.com/hummingbot/hummingbot)
 
 ### Key Features
-- **Standardized REST API**: Consistent endpoints for interacting with blockchains (Ethereum, Solana) and DEXs (Uniswap, Jupiter, Raydium, Meteora, PancakeSwap, 0x)
+- **Standardized REST API**: Consistent endpoints for interacting with blockchains (Ethereum, Solana, Sui) and DEXs (Uniswap, Jupiter, Raydium, Meteora, PancakeSwap, Cetus, 0x)
 - **Three Trading Types**: Router (DEX aggregators), AMM (V2-style pools), and CLMM (V3-style concentrated liquidity)
 - **Modular Architecture**: Clear separation of concerns with distinct modules for chains, connectors, configuration, and wallet management
 - **TypeScript-based**: Leverages the TypeScript ecosystem and popular libraries like Fastify, Ethers.js, and Solana/web3.js
@@ -27,7 +60,7 @@ Gateway can be accessed through:
 
 ### Core Technologies
 - **Backend**: Node.js, TypeScript, Fastify
-- **Blockchain Interaction**: Ethers.js (Ethereum), @solana/web3.js (Solana)
+- **Blockchain Interaction**: Ethers.js (Ethereum), @solana/web3.js (Solana), @mysten/sui (Sui)
 - **Package Manager**: pnpm
 - **Testing**: Jest
 - **Linting/Formatting**: ESLint, Prettier
@@ -53,6 +86,11 @@ Gateway may be used alongside the main [Hummingbot client](https://github.com/hu
 ### Solana Networks
 - Solana Mainnet-Beta
 - Solana Devnet
+
+### Sui Networks
+- Sui Mainnet
+- Sui Testnet
+- Sui Devnet (chain support only)
 
 ### RPC Provider Integration
 
@@ -83,6 +121,7 @@ Both RPC providers maintain full backward compatibility - networks default to st
 |----------|-------|--------|-----|------|-------------|
 | Jupiter | Solana | ✅ | ❌ | ❌ | DEX aggregator finding optimal swap routes |
 | Meteora | Solana | ❌ | ❌ | ✅ | Dynamic Liquidity Market Maker (DLMM) |
+| Cetus | Sui | ❌ | ❌ | ✅ | Unofficial alpha concentrated liquidity connector |
 | PancakeSwap (Solana) | Solana | ❌ | ❌ | ✅ | V3 concentrated liquidity pools with single-sided positions |
 | Raydium | Solana | ❌ | ✅ | ✅ | Full-featured DEX with V2 AMM and V3 CLMM |
 | PancakeSwap | Ethereum/EVM | ✅ | ✅ | ✅ | Multi-chain DEX with V2 AMM, V3 CLMM, and Smart Router |
