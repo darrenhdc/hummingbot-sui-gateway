@@ -31,7 +31,7 @@ Never paste a private key into shell history, issue trackers, chat, logs, or doc
 
 ## Swap semantics
 
-For both quote and execute routes, `amount` is the base-token amount and `price` is quote per base.
+For both quote and execute routes, `amount` is the base-token amount and `price` is quote per base. `amountIn` is the gross user input including the Cetus pool fee.
 
 - `SELL`: sell base for quote using **exact-in**. `amount` is the exact base input. Quote slippage reduces `minAmountOut`.
 - `BUY`: buy base with quote using **exact-out**. `amount` is the exact base output. Quote slippage increases `maxAmountIn`.

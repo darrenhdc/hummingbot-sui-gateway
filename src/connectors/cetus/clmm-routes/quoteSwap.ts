@@ -125,7 +125,11 @@ export async function getSwapQuote(
 
   const inDecimals = a2b ? decimalsA : decimalsB;
   const outDecimals = a2b ? decimalsB : decimalsA;
-  const expectedIn = fromRawAmount(quote.amountIn, inDecimals);
+  // Cetus amount_in is net of fee_amount. Report the user's gross input: the requested
+  // amount for exact-in SELL, or net input plus fee for exact-out BUY.
+  const expectedIn = byAmountIn
+    ? fromRawAmount(rawAmount, inDecimals)
+    : fromRawAmount(quote.amountIn + quote.fee, inDecimals);
   const expectedOut = fromRawAmount(quote.amountOut, outDecimals);
   // Price is always quote per base, regardless of which side is coin A.
   const price =

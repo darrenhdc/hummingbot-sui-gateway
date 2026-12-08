@@ -299,27 +299,27 @@ describe('computeAmountLimit', () => {
   it('derives the a2b limit from the pool price', () => {
     // tick 0 -> price 0.001 SUI per USDC
     const { amountLimit, expectedOut } = computeAmountLimit(snapshot, 6, 9, true, 0.01, 1);
-    expect(expectedOut).toBeCloseTo(0.00001, 15);
-    expect(amountLimit).toBe(9900n);
+    expect(expectedOut).toBeCloseTo(0.000009975, 15);
+    expect(amountLimit).toBe(9875n);
   });
 
   it('derives the b2a limit from the pool price instead of assuming 1:1', () => {
     // 0.01 SUI buys ~10 USDC at 0.001 SUI/USDC; a 1:1 floor would be far below the real
     // output and abort the swap.
     const { amountLimit, expectedOut } = computeAmountLimit(snapshot, 6, 9, false, 0.01, 1);
-    expect(expectedOut).toBeCloseTo(10, 12);
-    expect(amountLimit).toBe(9_900_000n);
+    expect(expectedOut).toBeCloseTo(9.975, 12);
+    expect(amountLimit).toBe(9_875_250n);
   });
 
   it('applies the requested slippage', () => {
-    expect(computeAmountLimit(snapshot, 6, 9, true, 0.01, 5).amountLimit).toBe(9500n);
+    expect(computeAmountLimit(snapshot, 6, 9, true, 0.01, 5).amountLimit).toBe(9476n);
   });
 
   it('bounds the maximum input for an exact-out swap', () => {
     const quote = computeAmountLimit(snapshot, 6, 9, false, 0.01, 1, false);
-    expect(quote.expectedIn).toBeCloseTo(0.00001, 15);
+    expect(quote.expectedIn).toBeCloseTo(0.0000100250626566, 15);
     expect(quote.expectedOut).toBe(0.01);
-    expect(quote.amountLimit).toBe(10_100n);
+    expect(quote.amountLimit).toBe(10_125n);
   });
 });
 
@@ -341,16 +341,16 @@ describe('executeSwap', () => {
   it('swaps quote for base when buying', async () => {
     const cetus = makeCetus();
     const result = await executeSwap('mainnet', OWNER, POOL, USDC, 'BUY', 0.01, 1);
-    expect(Number(result.data.amountIn)).toBeCloseTo(0.00001, 15);
+    expect(Number(result.data.amountIn)).toBeCloseTo(0.0000100250626566, 15);
     expect(result.data.amountOut).toBe(0.01);
-    expect(Number(result.data.quoteTokenBalanceChange)).toBeCloseTo(-0.00001, 15);
+    expect(Number(result.data.quoteTokenBalanceChange)).toBeCloseTo(-0.0000100250626566, 15);
 
     const tx = cetus.sui.sendAndConfirmTransactionForWallet.mock.calls[0][0];
     expect(moveCallTargets(tx)).toContain('pool_script_v2::swap_b2a');
     const args = moveCallInputs(tx, 'swap_b2a');
     expect(args[4].Pure.bytes).toBe('AA==');
     expect(args[5].Pure.bytes).toBe(u64(10_000n));
-    expect(args[6].Pure.bytes).toBe(u64(10_100n));
+    expect(args[6].Pure.bytes).toBe(u64(10_125n));
   });
 
   it('resolves a base symbol that is coin B in the pool', async () => {
@@ -364,7 +364,7 @@ describe('executeSwap', () => {
     const args = moveCallInputs(tx, 'swap_b2a');
     expect(args[4].Pure.bytes).toBe('AQ==');
     expect(args[5].Pure.bytes).toBe(u64(1_000n));
-    expect(args[6].Pure.bytes).toBe(u64(990n));
+    expect(args[6].Pure.bytes).toBe(u64(988n));
   });
 
   it('rejects non-positive amounts', async () => {
@@ -382,7 +382,7 @@ describe('getSwapQuote', () => {
     const cetus = makeCetus();
     jest.spyOn(ConfigManagerV2, 'getInstance').mockReturnValue({ get: jest.fn().mockReturnValue(OWNER) } as any);
     cetus.sui.simulateTransaction.mockResolvedValue({
-      events: { events: [{ json: { data: { amount_in: '10000', amount_out: '20000000', fee_amount: '25' } } }] },
+      events: { events: [{ json: { data: { amount_in: '9975', amount_out: '20000000', fee_amount: '25' } } }] },
     });
 
     const quote = await getSwapQuote('mainnet', 'USDC', 'SUI', 0.01, 'SELL', POOL, 1);
@@ -427,11 +427,11 @@ describe('getSwapQuote', () => {
     const quote = await getSwapQuote('mainnet', 'SUI', 'USDC', 1, 'BUY', POOL, 1);
     expect(quote.tokenIn).toBe(USDC);
     expect(quote.tokenOut).toBe(SUI);
-    expect(quote.amountIn).toBe(0.5988);
+    expect(quote.amountIn).toBe(0.598825);
     expect(quote.amountOut).toBe(1);
-    expect(quote.price).toBeCloseTo(0.5988, 12);
+    expect(quote.price).toBeCloseTo(0.598825, 12);
     expect(quote.minAmountOut).toBe(1);
-    expect(quote.maxAmountIn).toBeCloseTo(0.604788, 12);
+    expect(quote.maxAmountIn).toBeCloseTo(0.60481325, 12);
 
     const tx = cetus.sui.simulateTransaction.mock.calls[0][0];
     expect(pureInputs(tx)).toEqual(['AQ==', 'AA==', u64(1_000_000_000n)]);
@@ -447,11 +447,11 @@ describe('getSwapQuote', () => {
     const quote = await getSwapQuote('mainnet', 'USDC', 'SUI', 0.5988, 'BUY', POOL, 1);
     expect(quote.tokenIn).toBe(SUI);
     expect(quote.tokenOut).toBe(USDC);
-    expect(quote.amountIn).toBe(1);
+    expect(quote.amountIn).toBe(1.000000025);
     expect(quote.amountOut).toBe(0.5988);
-    expect(quote.price).toBeCloseTo(1 / 0.5988, 12);
+    expect(quote.price).toBeCloseTo(1.000000025 / 0.5988, 12);
     expect(quote.minAmountOut).toBe(0.5988);
-    expect(quote.maxAmountIn).toBeCloseTo(1.01, 12);
+    expect(quote.maxAmountIn).toBeCloseTo(1.01000002525, 12);
 
     const tx = cetus.sui.simulateTransaction.mock.calls[0][0];
     expect(pureInputs(tx)).toEqual(['AA==', 'AA==', u64(598_800n)]);

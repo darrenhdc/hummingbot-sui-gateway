@@ -134,8 +134,11 @@ export function computeAmountLimit(
   byAmountIn: boolean = true,
 ): { amountLimit: bigint; expectedIn: number; expectedOut: number } {
   const price = sqrtPriceToPrice(snapshot.currentSqrtPrice, decimalsA, decimalsB);
+  // Cetus deducts feeRate (ppm) from the input. Apply it before output/slippage estimates;
+  // exact-out instead needs a larger gross input to fund both the net input and pool fee.
+  const afterFeeMultiplier = 1 - snapshot.feeRate / 1_000_000;
   if (byAmountIn) {
-    const expectedOut = a2b ? amount * price : amount / price;
+    const expectedOut = (a2b ? amount * price : amount / price) * afterFeeMultiplier;
     const outDecimals = a2b ? decimalsB : decimalsA;
     return {
       amountLimit: toRawAmount(expectedOut * (1 - slippagePct / 100), outDecimals),
@@ -144,7 +147,7 @@ export function computeAmountLimit(
     };
   }
 
-  const expectedIn = a2b ? amount / price : amount * price;
+  const expectedIn = (a2b ? amount / price : amount * price) / afterFeeMultiplier;
   const inDecimals = a2b ? decimalsA : decimalsB;
   return {
     amountLimit: toRawAmount(expectedIn * (1 + slippagePct / 100), inDecimals),
