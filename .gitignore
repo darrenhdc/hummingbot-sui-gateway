@@ -25,3 +25,6 @@ src/**/*.js.map
 
 # MCP servers configuration
 .mcp.json
+
+# Local secrets: docker-compose.yml reads GATEWAY_PASSPHRASE from here
+.env
