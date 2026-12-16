@@ -70,3 +70,26 @@ jobs:
         run: |
           pnpm exec jest --runInBand \
             --testPathPattern='test/(trading|chains|services|connectors/cetus)/'
+
+  # docker-compose.yml must never render with a default wallet passphrase.
+  compose:
+    name: Compose requires the wallet passphrase
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compose refuses to render without GATEWAY_PASSPHRASE
+        run: |
+          if docker compose config > compose.log 2>&1; then
+            echo "::error::docker compose config succeeded without GATEWAY_PASSPHRASE"
+            cat compose.log
+            exit 1
+          fi
+          grep "GATEWAY_PASSPHRASE" compose.log
+
+      - name: Compose passes the passphrase through when it is set
+        run: |
+          GATEWAY_PASSPHRASE=test-only-value docker compose config > compose.log
+          grep -E "GATEWAY_PASSPHRASE" compose.log
+          grep -Eq 'GATEWAY_PASSPHRASE(=|:[[:space:]]+)"?test-only-value' compose.log
