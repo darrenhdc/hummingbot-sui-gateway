@@ -380,23 +380,29 @@ Install [Docker Compose](https://docs.docker.com/compose/install/) if you haven'
 ### Step 1: Clone the Repository
 
 ```bash
-# Clone Github repo
-git clone https://github.com/hummingbot/gateway.git
+git clone https://github.com/darrenhdc/hummingbot-sui-gateway.git
 
 # Navigate to the directory
-cd gateway
-
-# Switch to core-2.8 branch
-git checkout core-2.8
+cd hummingbot-sui-gateway
 ```
 
-### Step 2: Configure Environment Variables
+### Step 2: Set the Wallet Passphrase
 
-Edit `docker-compose.yml` to set your desired configuration:
+The passphrase encrypts every wallet in `conf/wallets/`, so `docker-compose.yml` has no default for it. Compose refuses to start until `GATEWAY_PASSPHRASE` is set. Two ways to set it:
+
+- **Shell environment**: export it in the shell that runs `docker compose`, ideally from a password manager. Nothing is written to disk.
+- **`.env` file** next to `docker-compose.yml` (git-ignored). Convenient, but it then sits in the same directory as `conf/`, so keep the file mode at `0600` and do not include it in the same backup as `conf/wallets/`.
+
+```bash
+umask 077
+printf 'GATEWAY_PASSPHRASE=%s\n' "$(openssl rand -hex 32)" > .env
+```
+
+The variable is passed straight through to the container:
 
 ```yaml
 environment:
-  - GATEWAY_PASSPHRASE=a # Replace with a strong passphrase
+  - "GATEWAY_PASSPHRASE=${GATEWAY_PASSPHRASE:?Set GATEWAY_PASSPHRASE in the environment or in .env (see README.md#security)}"
   - DEV=true # Set to false for HTTPS mode (requires certificates)
 ```
 
